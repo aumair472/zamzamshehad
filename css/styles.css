@@ -136,6 +136,9 @@ a {
   background: #c9a227;
   text-align: center;
   padding: 8px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .topbar__text {
@@ -145,6 +148,8 @@ a {
   color: var(--white);
   line-height: 1.8;
   margin: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* =========================================
@@ -164,7 +169,7 @@ a {
 .header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 .header__logo {
