@@ -153,12 +153,19 @@ a {
 }
 
 /* =========================================
-   HEADER
+   STICKY TOP WRAPPER
+   Keeps topbar + header stuck together
    ========================================= */
-.header {
+.sticky-top {
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+.header {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -699,9 +706,7 @@ a {
   }
 
   .hero__inner {
-    flex-direction: row;
-    text-align: left;
-    gap: 48px;
+    text-align: center;
   }
 
   .hero__content {
