@@ -129,6 +129,25 @@ a {
 }
 
 /* =========================================
+   TOP NOTIFICATION BAR
+   Trust-building refund guarantee strip
+   ========================================= */
+.topbar {
+  background: #c9a227;
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.topbar__text {
+  font-family: var(--font-urdu);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =========================================
    HEADER
    ========================================= */
 .header {
