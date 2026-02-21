@@ -44,6 +44,8 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* Bottom padding so content doesn't hide behind sticky bar */
+  padding-bottom: 60px;
 }
 
 img {
@@ -640,41 +642,62 @@ a {
 }
 
 /* =========================================
-   FLOATING BUTTONS
+   STICKY BOTTOM CONTACT BAR
+   Full-width fixed bar — two 50/50 buttons
+   Mobile-first, conversion-optimized
    ========================================= */
-.floating-btns {
+.sticky-bar {
   position: fixed;
-  bottom: 24px;
-  right: 20px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
   z-index: 999;
+  /* Subtle top shadow for depth separation */
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.15);
 }
 
-.floating-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
+/* Each button takes exactly 50% width */
+.sticky-bar__btn {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
   color: var(--white);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-  transition: transform var(--transition), box-shadow var(--transition);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  /* Smooth hover — lightweight, no layout shift */
+  transition: filter 0.2s ease, opacity 0.2s ease;
 }
 
-.floating-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 30px rgba(0,0,0,0.35);
+/* Hover: subtle brightness increase */
+.sticky-bar__btn:hover {
+  filter: brightness(1.12);
 }
 
-.floating-btn--whatsapp {
+/* Active press feedback */
+.sticky-bar__btn:active {
+  filter: brightness(0.92);
+}
+
+/* SVG icon inside buttons */
+.sticky-bar__btn svg {
+  flex-shrink: 0;
+}
+
+/* Left button: Dark Premium Red/Maroon */
+.sticky-bar__btn--call {
+  background: #8B1A1A;
+}
+
+/* Right button: WhatsApp Green */
+.sticky-bar__btn--whatsapp {
   background: #25D366;
-}
-
-.floating-btn--call {
-  background: var(--gold-dark);
 }
 
 /* =========================================
@@ -794,8 +817,12 @@ a {
    PRINT STYLES
    ========================================= */
 @media print {
-  .floating-btns,
+  .sticky-bar,
   .header__cta {
     display: none;
+  }
+
+  body {
+    padding-bottom: 0;
   }
 }
